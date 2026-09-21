@@ -1,0 +1,30 @@
+version: "2.1.0-alpha.899-pr489"
+image: docker.io/bbusa/home-assistant-matter-hub-addon
+slug: hamh-pr489
+name: "HAMH (PR489 test)"
+description: "Patched Matter Hub with per-outlet power fix (#488) for verification"
+url: https://github.com/RiDDiX/home-assistant-matter-hub/pull/489
+panel_icon: mdi:hub
+panel_title: Matter Hub PR489
+homeassistant: 2024.1.0
+homeassistant_api: true
+host_network: true
+init: false
+arch:
+  - aarch64
+ingress: true
+ingress_port: 0
+map:
+  - addon_config:rw
+options:
+  app_log_level: debug
+  disable_log_colors: false
+  mdns_network_interface: "end0"
+  mdns_strip_global_ipv6: true
+  heap_size_mb: 0
+schema:
+  app_log_level: list(silly|debug|info|notice|warn|error|fatal)
+  disable_log_colors: bool
+  mdns_network_interface: "str?"
+  mdns_strip_global_ipv6: bool
+  heap_size_mb: int(0,8192)
